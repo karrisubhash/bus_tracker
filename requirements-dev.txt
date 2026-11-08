@@ -1,0 +1,4 @@
+-r requirements.txt
+daphne==4.2.1        # required by channels.testing
+ruff==0.17.4
+coverage==7.17.2

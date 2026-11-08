@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Sign in · {{ product_name }}{% endblock %}
+{% block header %}{% endblock %}
+{% block messages %}{% endblock %}
+{% block content %}
+<main class="auth-wrap">
+  <div class="card auth-card">
+    <img class="logo" src="{% static 'icons/icon-192.png' %}" alt="">
+    <h1>{{ product_name }}</h1>
+    <p class="sub">Students, drivers and college staff sign in here.</p>
+
+    {% for message in messages %}
+      <div class="alert alert-{% if message.tags == 'error' %}error{% else %}{{ message.tags|default:'info' }}{% endif %}">{{ message }}</div>
+    {% endfor %}
+    {% if form.non_field_errors %}
+      <div class="alert alert-error" role="alert">{% for e in form.non_field_errors %}{{ e }}{% endfor %}</div>
+    {% endif %}
+
+    <form method="post" novalidate>
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ next }}">
+      <label for="{{ form.username.id_for_label }}">{{ form.username.label }}</label>
+      {{ form.username }}
+      {{ form.username.errors }}
+      <label for="{{ form.password.id_for_label }}">{{ form.password.label }}</label>
+      {{ form.password }}
+      {{ form.password.errors }}
+      <button class="btn btn-block" type="submit" style="margin-top:20px">Sign in</button>
+    </form>
+    <p class="small muted" style="text-align:center;margin-top:16px">
+      Forgot your password? Ask your college transport office to reset it.
+      {% if support_email %}<br>Support: <a href="mailto:{{ support_email }}">{{ support_email }}</a>{% endif %}
+    </p>
+  </div>
+</main>
+{% endblock %}

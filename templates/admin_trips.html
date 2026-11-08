@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Trips · {{ product_name }}{% endblock %}
+{% block nav %}{% include "admin_nav.html" %}{% endblock %}
+{% block content %}
+<main class="container">
+  <div class="page-head">
+    <h1>Trips</h1>
+  </div>
+  <form id="filters" class="filters" role="search">
+    <input type="search" name="q" placeholder="Search bus, route or driver" aria-label="Search">
+    <select name="status" aria-label="Status">
+      <option value="">All statuses</option>
+      <option value="ongoing">Ongoing</option>
+      <option value="scheduled">Scheduled</option>
+      <option value="completed">Completed</option>
+      <option value="cancelled">Cancelled</option>
+    </select>
+    <select name="route" aria-label="Route"><option value="">All routes</option></select>
+    <input type="date" name="date" aria-label="Date">
+    <select name="has_issue" aria-label="Issues">
+      <option value="">With or without issues</option>
+      <option value="1">Only with issues</option>
+    </select>
+  </form>
+  <div class="table-wrap">
+    <table class="data">
+      <thead>
+        <tr>
+          <th>Trip</th><th>Bus</th><th>Route</th><th>Driver</th><th>Status</th>
+          <th>Started</th><th>Ended</th><th>Duration</th><th>Issue</th>
+        </tr>
+      </thead>
+      <tbody id="trip-rows"><tr><td colspan="9" class="empty">Loading…</td></tr></tbody>
+    </table>
+  </div>
+  <div class="pager">
+    <button id="prev" type="button" class="btn btn-secondary" disabled>← Newer</button>
+    <span id="page-info" class="muted small"></span>
+    <button id="next" type="button" class="btn btn-secondary" disabled>Older →</button>
+  </div>
+</main>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/admin-trips.js' %}"></script>{% endblock %}

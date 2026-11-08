@@ -1,13 +1,15 @@
-Django==5.2
+# Production dependencies (pinned; tested together).
+Django==5.2.19                      # LTS, supported until April 2028
 djangorestframework==3.16.1
-djangorestframework-simplejwt==5.3.1
-gunicorn==23.0.0
-whitenoise==6.6.0
-psycopg2-binary==2.9.11
-channels==4.1.0
-channels-redis
-redis
+djangorestframework-simplejwt==5.5.1
+channels==4.3.2
+channels-redis==4.3.0
+redis==7.1.0
 dj-database-url==3.1.0
-daphne
-django-jazzmin
-geopy
+psycopg[binary,pool]==3.3.5
+whitenoise==6.9.0
+django-jazzmin==3.0.2
+gunicorn==23.0.0
+uvicorn[standard]==0.53.0
+uvicorn-worker==0.4.0
+sentry-sdk[django]==2.74.0

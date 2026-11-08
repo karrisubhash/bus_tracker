@@ -1,0 +1,6 @@
+{% with name=request.resolver_match.url_name %}
+<a href="{% url 'admin_dashboard' %}" class="{% if name == 'admin_dashboard' %}active{% endif %}">▦ <span class="nav-label">Dashboard</span></a>
+<a href="{% url 'admin_live' %}" class="{% if name == 'admin_live' %}active{% endif %}">🗺 <span class="nav-label">Live map</span></a>
+<a href="{% url 'admin_trips_page' %}" class="{% if name == 'admin_trips_page' %}active{% endif %}">☰ <span class="nav-label">Trips</span></a>
+<a href="{{ admin_url }}">⚙ <span class="nav-label">Manage</span></a>
+{% endwith %}

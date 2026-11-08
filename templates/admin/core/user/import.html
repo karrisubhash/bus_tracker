@@ -1,0 +1,68 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+{% block breadcrumbs %}
+<ol class="breadcrumb">
+  <li class="breadcrumb-item"><a href="{% url 'admin:index' %}">{% translate 'Home' %}</a></li>
+  <li class="breadcrumb-item"><a href="{% url 'admin:core_user_changelist' %}">Users</a></li>
+  <li class="breadcrumb-item active">Import</li>
+</ol>
+{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="col-lg-7">
+    <div class="card card-primary card-outline">
+      <div class="card-body">
+        <form method="post" enctype="multipart/form-data" novalidate>
+          {% csrf_token %}
+          {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+          {% for field in form %}
+            <div class="form-group">
+              {% if field.field.widget.input_type == "checkbox" %}
+                <div class="form-check">{{ field }} <label class="form-check-label" for="{{ field.id_for_label }}">{{ field.label }}</label></div>
+              {% else %}
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+              {% endif %}
+              {% if field.help_text %}<small class="form-text text-muted">{{ field.help_text }}</small>{% endif %}
+              {% for error in field.errors %}<div class="text-danger">{{ error }}</div>{% endfor %}
+            </div>
+          {% endfor %}
+          <button type="submit" class="btn btn-primary">Upload</button>
+          <a class="btn btn-link" href="{{ template_url }}">Download CSV template</a>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    {% if result %}
+      <div class="card {% if result.ok %}card-success{% else %}card-danger{% endif %} card-outline">
+        <div class="card-body">
+          {% if result.ok %}
+            <h5>{% if result.dry_run %}Validation passed — nothing saved yet{% else %}Import complete{% endif %}</h5>
+            <p>{{ result.created }} new user(s){% if result.updated %}, {{ result.updated }} updated{% endif %}.</p>
+            {% if result.dry_run %}<p>Untick "Validate only" and upload again to save.</p>{% endif %}
+          {% else %}
+            <h5>Nothing was imported — fix these rows and try again</h5>
+            <table class="table table-sm">
+              <thead><tr><th>Line</th><th>Problem</th></tr></thead>
+              <tbody>
+                {% for line, message in result.errors|slice:":200" %}
+                  <tr><td>{% if line %}{{ line }}{% else %}–{% endif %}</td><td>{{ message }}</td></tr>
+                {% endfor %}
+              </tbody>
+            </table>
+            {% if result.errors|length > 200 %}<p>…and {{ result.errors|length|add:"-200" }} more.</p>{% endif %}
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
+    <div class="card"><div class="card-body small">
+      <h6>CSV format</h6>
+      <p>Header row required. Columns: <code>username</code> (roll number), <code>first_name</code>, <code>last_name</code>,
+        <code>email</code>, <code>phone</code>, <code>role</code> (student/driver), <code>route</code>, <code>stop</code>, <code>password</code>.</p>
+      <p>Routes and stops are matched by name — create them first under <a href="{% url 'admin:core_route_changelist' %}">Routes</a>.</p>
+      <p>Large files (thousands of rows): use the default password instead of a password column — it's much faster.</p>
+    </div></div>
+  </div>
+</div>
+{% endblock %}

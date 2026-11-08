@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Driver · {{ product_name }}{% endblock %}
+{% block content %}
+<main class="container" style="max-width:520px">
+  <div class="alert alert-info small">
+    Browser mode: keep this page open and the screen on while driving.
+    For tracking that keeps working with the screen off, use the Android driver app.
+  </div>
+
+  <section id="setup-view" class="card stack hidden">
+    <h1>Start a trip</h1>
+    <div id="scheduled-list" class="stack"></div>
+    <form id="start-form">
+      <label for="bus">Bus</label>
+      <select id="bus" required></select>
+      <label for="route">Route</label>
+      <select id="route" required></select>
+      <button class="btn btn-success btn-block" type="submit" style="margin-top:20px">▶ Start trip</button>
+    </form>
+  </section>
+
+  <section id="trip-view" class="card stack hidden">
+    <h1 id="trip-title">Trip</h1>
+    <div id="tracking-status" class="driver-status">Starting…</div>
+    <div id="tracking-detail" class="muted small"></div>
+    <div id="issue-box" class="alert alert-error hidden"></div>
+    <button id="report-btn" type="button" class="btn btn-warning btn-block">⚠ Report issue</button>
+    <button id="resolve-btn" type="button" class="btn btn-secondary btn-block hidden">✓ Issue resolved</button>
+    <button id="end-btn" type="button" class="btn btn-danger btn-block">■ End trip</button>
+  </section>
+</main>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/driver-web.js' %}"></script>{% endblock %}

@@ -1,6 +1,8 @@
 from django.urls import path
-from .consumers import BusLocationConsumer
+
+from .consumers import LiveConsumer
 
 websocket_urlpatterns = [
-    path("ws/bus/", BusLocationConsumer.as_asgi()),
+    path("ws/live/", LiveConsumer.as_asgi()),
+    path("ws/bus/", LiveConsumer.as_asgi()),  # legacy path
 ]

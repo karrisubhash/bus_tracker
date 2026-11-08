@@ -1,0 +1,66 @@
+# On-premise / single-server install (a college that wants to self-host).
+#   cp .env.example .env   # then edit: DJANGO_SECRET_KEY, DJANGO_ALLOWED_HOSTS, POSTGRES_PASSWORD, ...
+#   docker compose up -d --build
+#   docker compose exec web python manage.py create_organization --name "..." --admin-username admin
+# Put an HTTPS reverse proxy (Caddy, nginx, Traefik) in front of port 8000.
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: bustracker
+      POSTGRES_USER: bustracker
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bustracker -d bustracker"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--maxmemory", "256mb", "--maxmemory-policy", "volatile-lru"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 10
+
+  web:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://bustracker:${POSTGRES_PASSWORD}@db:5432/bustracker
+      DB_SSL_REQUIRE: "false"
+      REDIS_URL: redis://redis:6379/0
+    command: >-
+      sh -c "python manage.py migrate --noinput &&
+             exec gunicorn bus_tracker.asgi:application -k uvicorn_worker.UvicornWorker
+             --bind 0.0.0.0:8000 --workers $${WEB_CONCURRENCY:-2} --timeout 60 --access-logfile -
+             --forwarded-allow-ips '*'"
+    ports:
+      - "8000:8000"
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+  maintenance:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://bustracker:${POSTGRES_PASSWORD}@db:5432/bustracker
+      DB_SSL_REQUIRE: "false"
+      DB_POOL: "false"
+      REDIS_URL: redis://redis:6379/0
+    command: sh -c "while true; do python manage.py maintenance; sleep 900; done"
+    healthcheck:
+      disable: true
+    depends_on:
+      web: { condition: service_started }
+
+volumes:
+  pgdata:

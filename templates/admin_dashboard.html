@@ -1,168 +1,52 @@
-<!DOCTYPE html>
-<html>
-<head>
-<title>Admin Dashboard</title>
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Dashboard · {{ product_name }}{% endblock %}
+{% block nav %}{% include "admin_nav.html" %}{% endblock %}
+{% block content %}
+<main class="container">
+  <div class="page-head">
+    <div>
+      <h1>Transport dashboard</h1>
+      <p class="muted">Welcome, {{ user.get_full_name|default:user.username }}.</p>
+    </div>
+    <a class="btn" href="{% url 'admin_live' %}">Open live map</a>
+  </div>
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <div id="no-route-warning" class="alert alert-warning hidden">
+    Some students have no route assigned and can't see a bus.
+    <a href="{{ admin_url }}core/user/?role__exact=student&route__isnull=True">Assign routes</a>.
+  </div>
 
-<style>
+  <section class="grid grid-stats" aria-label="Key numbers">
+    <div class="card stat"><div class="value" data-stat="ongoing_trips">–</div><div class="label">Buses on the road</div></div>
+    <div class="card stat" data-stat-card="open_issues"><div class="value" data-stat="open_issues">–</div><div class="label">Open issues</div></div>
+    <div class="card stat"><div class="value" data-stat="trips_today">–</div><div class="label">Trips today</div></div>
+    <div class="card stat"><div class="value" data-stat="buses">–</div><div class="label">Active buses</div></div>
+    <div class="card stat"><div class="value" data-stat="routes">–</div><div class="label">Routes</div></div>
+    <div class="card stat"><div class="value" data-stat="students">–</div><div class="label">Students</div></div>
+    <div class="card stat"><div class="value" data-stat="drivers">–</div><div class="label">Drivers</div></div>
+  </section>
 
-*{
-box-sizing:border-box;
-}
-
-body{
-font-family:Arial, sans-serif;
-background:linear-gradient(135deg,#2563eb,#9333ea);
-margin:0;
-min-height:100vh;
-display:flex;
-justify-content:center;
-align-items:center;
-padding:20px;
-}
-
-/* MAIN BOX */
-
-.box{
-background:white;
-padding:35px;
-width:400px;
-max-width:100%;
-text-align:center;
-border-radius:14px;
-box-shadow:0 20px 40px rgba(0,0,0,0.25);
-}
-
-h2{
-margin-bottom:25px;
-font-size:24px;
-color:#111827;
-}
-
-/* BUTTONS */
-
-button{
-width:100%;
-padding:16px;
-margin-top:15px;
-font-size:16px;
-cursor:pointer;
-border:none;
-border-radius:10px;
-font-weight:bold;
-transition:all 0.25s ease;
-}
-
-button:active{
-transform:scale(0.97);
-}
-
-/* MAP BUTTON */
-
-.map-btn{
-background:#2563eb;
-color:white;
-}
-
-.map-btn:hover{
-background:#1d4ed8;
-}
-
-/* TABLE BUTTON */
-
-.table-btn{
-background:#16a34a;
-color:white;
-}
-
-.table-btn:hover{
-background:#15803d;
-}
-
-/* LOGOUT BUTTON */
-
-.logout-btn{
-background:#dc2626;
-color:white;
-}
-
-.logout-btn:hover{
-background:#b91c1c;
-}
-
-/* MOBILE OPTIMIZATION */
-
-@media(max-width:600px){
-
-body{
-align-items:flex-start;
-padding-top:40px;
-}
-
-.box{
-width:100%;
-padding:25px;
-}
-
-h2{
-font-size:20px;
-}
-
-button{
-font-size:17px;
-padding:18px;
-}
-
-}
-
-</style>
-</head>
-
-<body>
-
-<div class="box">
-
-<h2>Admin Dashboard</h2>
-
-<button class="map-btn" onclick="goMap()">
-Go to Live Map 🗺
-</button>
-
-<button class="table-btn" onclick="goTable()">
-Go to Data Table 📊
-</button>
-
-<button class="logout-btn" onclick="logout()">
-Logout 🚪
-</button>
-
-</div>
-
-<script>
-
-const token = localStorage.getItem("admin_token");
-
-if(!token){
-alert("Login required");
-window.location.href="/admin-panel/login/";
-}
-
-function goMap(){
-window.location.href="/admin-panel/live/";
-}
-
-function goTable(){
-window.location.href="/admin-panel/table/";
-}
-
-function logout(){
-localStorage.removeItem("admin_token");
-alert("Logged out");
-window.location.href="/admin-panel/login/";
-}
-
-</script>
-
-</body>
-</html>
+  <div class="grid grid-2" style="margin-top:16px">
+    <section class="card">
+      <h2>Open issues</h2>
+      <div id="issue-list"><p class="muted">Loading…</p></div>
+    </section>
+    <section class="grid">
+      <a class="card action-card" href="{% url 'admin_trips_page' %}">
+        <span class="icon">☰</span><span><strong>Trip history</strong><br><span class="muted small">Search past and current trips</span></span>
+      </a>
+      <a class="card action-card" href="{{ admin_url }}core/user/import/">
+        <span class="icon">⇪</span><span><strong>Import students</strong><br><span class="muted small">Upload a CSV of students and drivers</span></span>
+      </a>
+      <a class="card action-card" href="{{ admin_url }}core/route/">
+        <span class="icon">⤳</span><span><strong>Routes &amp; stops</strong><br><span class="muted small">Set stops, timings and road paths</span></span>
+      </a>
+      <a class="card action-card" href="{{ admin_url }}core/bus/">
+        <span class="icon">🚌</span><span><strong>Buses</strong><br><span class="muted small">Fleet and default routes</span></span>
+      </a>
+    </section>
+  </div>
+</main>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/admin-dashboard.js' %}"></script>{% endblock %}

@@ -1,0 +1,94 @@
+# Render Blueprint: web service + Postgres + Redis (Key Value) + maintenance cron.
+# Deploy: Render dashboard -> New -> Blueprint -> pick this repo.
+# If this folder is not the repository root, add `rootDir: bus_tracker` to each service.
+#
+# Plans: the free web plan sleeps when idle (kills live tracking) -- use starter or above.
+
+services:
+  - type: web
+    name: bus-tracker
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
+    preDeployCommand: python manage.py migrate --noinput
+    startCommand: >-
+      gunicorn bus_tracker.asgi:application -k uvicorn_worker.UvicornWorker
+      --bind 0.0.0.0:$PORT --workers ${WEB_CONCURRENCY:-2} --timeout 60 --graceful-timeout 30
+      --keep-alive 75 --access-logfile - --forwarded-allow-ips "*"
+    healthCheckPath: /healthz
+    envVars:
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: bus-tracker-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: bus-tracker-redis
+          property: connectionString
+      - key: WEB_CONCURRENCY
+        value: "2"
+      - key: NUM_PROXIES
+        value: "1"
+      - key: DB_POOL_MAX_SIZE
+        value: "8"
+      # Your custom domain(s), comma separated (the onrender.com host is added automatically).
+      - key: DJANGO_ALLOWED_HOSTS
+        sync: false
+      - key: DJANGO_CSRF_TRUSTED_ORIGINS
+        sync: false
+      # Make the admin URL hard to guess, e.g. "manage-7f3k/".
+      - key: DJANGO_ADMIN_URL
+        sync: false
+      # Commercial map tiles (required for production use), e.g. MapTiler:
+      # https://api.maptiler.com/maps/streets-v2/256/{z}/{x}/{y}.png?key=YOUR_KEY
+      - key: MAP_TILE_URL
+        sync: false
+      - key: MAP_TILE_ATTRIBUTION
+        sync: false
+      - key: SENTRY_DSN
+        sync: false
+      - key: PRODUCT_NAME
+        value: College Bus Tracker
+      - key: SUPPORT_EMAIL
+        sync: false
+
+  - type: keyvalue
+    name: bus-tracker-redis
+    plan: starter
+    maxmemoryPolicy: volatile-lru
+    ipAllowList: []  # only reachable from Render services
+
+  - type: cron
+    name: bus-tracker-maintenance
+    runtime: python
+    plan: starter
+    schedule: "*/15 * * * *"
+    buildCommand: pip install -r requirements.txt
+    startCommand: python manage.py maintenance
+    envVars:
+      - key: DJANGO_SECRET_KEY
+        fromService:
+          type: web
+          name: bus-tracker
+          envVarKey: DJANGO_SECRET_KEY
+      - key: DATABASE_URL
+        fromDatabase:
+          name: bus-tracker-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: bus-tracker-redis
+          property: connectionString
+      - key: DJANGO_ALLOWED_HOSTS
+        value: localhost
+      - key: DB_POOL
+        value: "false"
+
+databases:
+  - name: bus-tracker-db
+    plan: basic-1gb
+    postgresMajorVersion: "16"

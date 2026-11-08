@@ -1,0 +1,270 @@
+/* College Bus Tracker — shared styles (light + dark, mobile first) */
+
+:root {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --primary: #1d4ed8;
+  --primary-hover: #1e40af;
+  --primary-soft: #dbeafe;
+  --success: #15803d;
+  --success-soft: #dcfce7;
+  --warning: #b45309;
+  --warning-soft: #fef3c7;
+  --danger: #b91c1c;
+  --danger-soft: #fee2e2;
+  --shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 4px 16px rgba(15, 23, 42, .08);
+  --radius: 14px;
+  --topbar-h: 56px;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1220;
+    --surface: #111a2e;
+    --surface-2: #0f1729;
+    --text: #e5e7eb;
+    --muted: #94a3b8;
+    --border: #1f2a44;
+    --primary: #3b82f6;
+    --primary-hover: #60a5fa;
+    --primary-soft: #172554;
+    --success: #4ade80;
+    --success-soft: #052e16;
+    --warning: #fbbf24;
+    --warning-soft: #422006;
+    --danger: #f87171;
+    --danger-soft: #450a0a;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 4px 16px rgba(0, 0, 0, .35);
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3 { line-height: 1.25; margin: 0 0 .5rem; }
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.15rem; }
+.muted { color: var(--muted); }
+.small { font-size: .85rem; }
+.hidden { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Top bar ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 1100;
+  height: var(--topbar-h);
+  display: flex; align-items: center; gap: 12px;
+  padding: 0 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text); min-width: 0; }
+.brand img { width: 28px; height: 28px; border-radius: 7px; }
+.brand span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nav { display: flex; gap: 4px; margin-left: auto; align-items: center; }
+.nav a, .nav button {
+  padding: 8px 12px; border-radius: 10px; color: var(--muted);
+  font: inherit; font-weight: 500; background: none; border: 0; cursor: pointer;
+}
+.nav a:hover, .nav button:hover { background: var(--surface-2); color: var(--text); text-decoration: none; }
+.nav a.active { color: var(--primary); background: var(--primary-soft); }
+.nav form { margin: 0; }
+@media (max-width: 640px) {
+  .nav .nav-label { display: none; }
+  .nav a, .nav button { padding: 8px 10px; }
+}
+
+/* ---------- Layout ---------- */
+.container { max-width: 1120px; margin: 0 auto; padding: 20px 16px 48px; }
+.page-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.grid { display: grid; gap: 16px; }
+.grid-stats { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+.grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px;
+}
+.stat .value { font-size: 1.9rem; font-weight: 700; }
+.stat .label { color: var(--muted); font-size: .85rem; }
+.stat.is-alert .value { color: var(--danger); }
+
+.action-card { display: flex; gap: 14px; align-items: center; color: var(--text); }
+.action-card:hover { text-decoration: none; border-color: var(--primary); }
+.action-card .icon {
+  width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+  background: var(--primary-soft); color: var(--primary); font-size: 1.3rem; flex: none;
+}
+
+/* ---------- Buttons & forms ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 10px 18px;
+  border-radius: 12px; border: 1px solid transparent;
+  font: inherit; font-weight: 600; cursor: pointer;
+  background: var(--primary); color: #fff;
+  transition: background .15s, transform .05s;
+}
+.btn:hover { background: var(--primary-hover); text-decoration: none; }
+.btn:active { transform: scale(.98); }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+.btn-block { width: 100%; }
+.btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
+.btn-secondary:hover { background: var(--surface-2); }
+.btn-danger { background: var(--danger); }
+.btn-warning { background: var(--warning); }
+.btn-success { background: var(--success); }
+
+label { display: block; font-weight: 600; margin: 14px 0 6px; }
+input[type=text], input[type=password], input[type=search], input[type=date], select, textarea {
+  width: 100%; min-height: 44px; padding: 10px 12px;
+  border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font: inherit;
+}
+input:focus, select:focus, textarea:focus, .btn:focus-visible, a:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--primary) 35%, transparent); outline-offset: 1px;
+}
+.errorlist { list-style: none; padding: 0; margin: 6px 0 0; color: var(--danger); font-size: .9rem; }
+.helptext { color: var(--muted); font-size: .85rem; }
+
+.alert { padding: 12px 14px; border-radius: 12px; margin-bottom: 14px; border: 1px solid transparent; }
+.alert-error { background: var(--danger-soft); color: var(--danger); border-color: color-mix(in srgb, var(--danger) 25%, transparent); }
+.alert-success { background: var(--success-soft); color: var(--success); }
+.alert-warning { background: var(--warning-soft); color: var(--warning); }
+.alert-info { background: var(--primary-soft); color: var(--primary); }
+
+/* ---------- Auth pages ---------- */
+.auth-wrap {
+  min-height: 100vh; display: grid; place-items: center; padding: 24px 16px;
+  background: radial-gradient(1200px 600px at 10% -10%, var(--primary-soft), transparent), var(--bg);
+}
+.auth-card { width: 100%; max-width: 400px; }
+.auth-card .logo { width: 56px; height: 56px; border-radius: 14px; display: block; margin: 0 auto 12px; }
+.auth-card h1 { text-align: center; }
+.auth-card .sub { text-align: center; color: var(--muted); margin-bottom: 8px; }
+
+/* ---------- Badges ---------- */
+.badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 2px 10px; border-radius: 999px; font-size: .78rem; font-weight: 600;
+  background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
+  white-space: nowrap;
+}
+.badge-ongoing { background: var(--success-soft); color: var(--success); border-color: transparent; }
+.badge-scheduled { background: var(--primary-soft); color: var(--primary); border-color: transparent; }
+.badge-issue { background: var(--danger-soft); color: var(--danger); border-color: transparent; }
+.badge-stale { background: var(--warning-soft); color: var(--warning); border-color: transparent; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; display: inline-block; }
+.dot.live { animation: pulse 1.6s infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+
+/* ---------- Tables ---------- */
+.table-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); }
+table.data { width: 100%; border-collapse: collapse; min-width: 760px; }
+table.data th, table.data td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+table.data th { font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); background: var(--surface-2); position: sticky; top: 0; }
+table.data tr:last-child td { border-bottom: 0; }
+table.data tr.row-issue td { background: color-mix(in srgb, var(--danger-soft) 55%, transparent); }
+.filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.filters > * { flex: 1 1 160px; width: auto; }
+.pager { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; gap: 8px; }
+
+/* ---------- Map pages ---------- */
+.map-page { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+.map-body { flex: 1; display: flex; min-height: 0; position: relative; }
+#map { flex: 1; min-height: 0; background: var(--surface-2); }
+.side-panel {
+  width: 340px; flex: none; overflow-y: auto;
+  background: var(--surface); border-right: 1px solid var(--border);
+  padding: 14px;
+}
+.side-panel h2 { display: flex; align-items: center; justify-content: space-between; }
+.bus-item {
+  display: block; width: 100%; text-align: left; cursor: pointer;
+  padding: 12px; margin-bottom: 8px; border-radius: 12px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit;
+}
+.bus-item:hover, .bus-item.selected { border-color: var(--primary); }
+.bus-item.issue { border-color: var(--danger); background: var(--danger-soft); }
+.bus-item .row { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.bus-item .title { font-weight: 700; }
+@media (max-width: 800px) {
+  .map-body { flex-direction: column-reverse; }
+  .side-panel { width: 100%; max-height: 38vh; border-right: 0; border-top: 1px solid var(--border); }
+}
+
+.conn-status { font-size: .8rem; display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+.conn-status.ok { color: var(--success); }
+.conn-status.bad { color: var(--warning); }
+
+/* Student bottom sheet */
+.sheet {
+  position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 1000;
+  max-width: 520px; margin: 0 auto;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 18px; box-shadow: var(--shadow); padding: 16px 16px 14px;
+}
+.sheet .eta { font-size: 2rem; font-weight: 800; line-height: 1.1; }
+.sheet .eta small { font-size: 1rem; font-weight: 600; color: var(--muted); }
+.sheet .meta { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--muted); font-size: .9rem; margin-top: 6px; }
+.sheet .actions { display: flex; gap: 8px; margin-top: 12px; }
+.sheet .actions .btn { flex: 1; min-height: 40px; padding: 8px 12px; }
+
+.map-fab {
+  position: absolute; right: 12px; top: 12px; z-index: 1000;
+}
+
+/* Leaflet markers */
+.bus-marker { width: 38px; height: 38px; }
+.bus-marker .pin {
+  width: 38px; height: 38px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--primary); color: #fff; border: 3px solid #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,.35);
+  transition: background .2s;
+}
+.bus-marker.issue .pin { background: #dc2626; animation: pulse 1.2s infinite; }
+.bus-marker.stale .pin { background: #64748b; }
+.bus-marker svg { width: 20px; height: 20px; }
+.bus-label {
+  background: var(--surface) !important; color: var(--text) !important;
+  border: 1px solid var(--border) !important; border-radius: 8px !important;
+  font-weight: 700; box-shadow: var(--shadow) !important;
+}
+.leaflet-tooltip.bus-label::before { display: none; }
+.campus-marker .pin { background: #0f766e; }
+.leaflet-container { font: inherit; }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--surface); color: var(--text); }
+
+/* Toasts */
+.toast-host { position: fixed; top: calc(var(--topbar-h) + 10px); right: 12px; z-index: 2000; display: grid; gap: 8px; max-width: min(380px, calc(100vw - 24px)); }
+.toast { padding: 12px 14px; border-radius: 12px; box-shadow: var(--shadow); background: var(--surface); border: 1px solid var(--border); }
+.toast.danger { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); font-weight: 600; }
+.toast.success { border-color: var(--success); }
+
+/* Empty states */
+.empty { text-align: center; padding: 32px 16px; color: var(--muted); }
+.empty .big { font-size: 2.2rem; }
+
+/* Driver web mode */
+.driver-status { font-size: 1.1rem; font-weight: 700; }
+.stack > * + * { margin-top: 12px; }

@@ -1,0 +1,21 @@
+[project]
+name = "bus-tracker"
+version = "2.0.0"
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["venv", ".venv", "staticfiles"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "I", "DJ", "UP"]
+ignore = ["E501", "DJ001"]
+
+[tool.ruff.lint.per-file-ignores]
+"core/migrations/*" = ["I001", "UP", "W"]  # applied migrations are never reformatted
+"bus_tracker/asgi.py" = ["E402"]
+
+[tool.coverage.run]
+source = ["core"]
+omit = ["core/migrations/*", "core/tests/*"]

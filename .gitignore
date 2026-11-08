@@ -1,26 +1,31 @@
 # Python
 __pycache__/
-*.pyc
-*.pyo
-*.pyd
+*.py[cod]
+.ruff_cache/
+.coverage
+htmlcov/
 
-# Virtual environment
+# Virtual environments
 venv/
+.venv/
 env/
 
-# Database
-db.sqlite3
+# Secrets / local config
+.env
+.env.*
+!.env.example
 
-# Static
+# Databases
+db.sqlite3
+*.sqlite3
+
+# Static build output
 staticfiles/
 
-# OS files
+# OS / editors
 .DS_Store
 Thumbs.db
+.idea/
 
 # ngrok
 ngrok/
-
-# Environment / secrets
-.env
-.env.*
