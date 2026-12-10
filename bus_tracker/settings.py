@@ -305,7 +305,7 @@ STORAGES = {
         "BACKEND": (
             "django.contrib.staticfiles.storage.StaticFilesStorage"
             if DEBUG or TESTING
-            else "whitenoise.storage.CompressedManifestStaticFilesStorage"
+            else "bus_tracker.staticstorage.ForgivingManifestStaticFilesStorage"
         )
     },
 }
