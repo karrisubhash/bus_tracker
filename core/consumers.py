@@ -38,15 +38,14 @@ class BusLocationConsumer(AsyncWebsocketConsumer):
         )
 
     async def bus_location(self, event):
-
+        # "trip ended" messages only carry trip_id + ended, so read every field safely.
         await self.send(text_data=json.dumps({
-            "trip_id": event["trip_id"],
-            "lat": event["lat"],
-            "lon": event["lon"],
-            "bus": event["bus"],
-            "driver": event["driver"],
-            "route": event["route"],
-            "has_issue": event["has_issue"],
-            "ended":event["ended",False]
-
+            "trip_id": event.get("trip_id"),
+            "lat": event.get("lat"),
+            "lon": event.get("lon"),
+            "bus": event.get("bus", ""),
+            "driver": event.get("driver", ""),
+            "route": event.get("route", ""),
+            "has_issue": event.get("has_issue", False),
+            "ended": event.get("ended", False),
         }))

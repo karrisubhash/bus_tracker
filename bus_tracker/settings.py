@@ -185,16 +185,14 @@ SIMPLE_JWT = {
 # =====================================================
 # CHANNELS (WebSocket Support)
 # =====================================================
-CHANNEL_LAYERS = {
-    "default": {
-        "BACKEND": "channels_redis.core.RedisChannelLayer",
-        "CONFIG": {
-            "hosts": [
-                os.environ.get(
-                    "REDIS_URL",
-                    "redis://localhost:6379"
-                )
-            ],
+# Use Redis when REDIS_URL is set. Without it, fall back to the in-memory layer,
+# which works because the server runs as a single process (daphne).
+if os.environ.get("REDIS_URL"):
+    CHANNEL_LAYERS = {
+        "default": {
+            "BACKEND": "channels_redis.core.RedisChannelLayer",
+            "CONFIG": {"hosts": [os.environ["REDIS_URL"]]},
         },
-    },
-}
+    }
+else:
+    CHANNEL_LAYERS = {"default": {"BACKEND": "channels.layers.InMemoryChannelLayer"}}
