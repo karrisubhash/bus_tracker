@@ -22,11 +22,11 @@ SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY") or get_random_secret_key()
 DEBUG = False
 
 ALLOWED_HOSTS = [
-    "college-bus-tracking-system-ri73.onrender.com",
+    "college-bus-tracking-vzgh.onrender.com",
 ]
 
 CSRF_TRUSTED_ORIGINS = [
-    "https://college-bus-tracking-system-ri73.onrender.com",
+    "https://college-bus-tracking-vzgh.onrender.com",
 ]
 
 # =====================================================

@@ -2,14 +2,14 @@
 
 > A multi-role Django platform for live college-bus tracking. Drivers stream GPS from a React Native app, the backend broadcasts each position over **Django Channels WebSockets**, and students and admins watch buses move on a live map.
 
-[![Live](https://img.shields.io/badge/Live-Render-46E3B7?logo=render&logoColor=black)](https://college-bus-tracking-system-ri73.onrender.com)
+[![Live](https://img.shields.io/badge/Live-Render-46E3B7?logo=render&logoColor=black)](https://college-bus-tracking-vzgh.onrender.com)
 [![Demo](https://img.shields.io/badge/Demo-YouTube-FF0000?logo=youtube&logoColor=white)](https://youtu.be/i2Xq8YOuVXY)
 [![Django](https://img.shields.io/badge/Django-5.2-092E20?logo=django&logoColor=white)](#)
 [![Channels](https://img.shields.io/badge/Django_Channels-4.1-0C4B33)](#)
 [![Redis](https://img.shields.io/badge/Redis-DC382D?logo=redis&logoColor=white)](#)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)](#)
 
-**🔗 Live app:** https://college-bus-tracking-system-ri73.onrender.com (independently deployed on Render's free tier, so the first request may take ~1 min to wake the server)<br/>
+**🔗 Live app:** https://college-bus-tracking-vzgh.onrender.com (independently deployed on Render's free tier, so the first request may take ~1 min to wake the server)<br/>
 **🎬 Demo video:** https://youtu.be/i2Xq8YOuVXY<br/>
 **📱 Driver app:** [karrisubhash/Bus-Driver-Application](https://github.com/karrisubhash/Bus-Driver-Application)
 
